@@ -1517,6 +1517,8 @@ function solve(J,ix,S,out,row,o={}){const n=J.length,Rm=[],P=[];for(let i=0;i<n;
  if(o.root)for(let i=0;i<n;i++){Rm[i]=m3(o.root,Rm[i]);P[i]=add(ap(o.root,P[i]),o.off||[0,0,0])}
  if(o.gnd!==undefined){let m=9;for(const q of['foot_l','foot_r','hand_l','hand_r','middle_03_l','middle_03_r','ball_l','ball_r','head'])m=Math.min(m,P[ix[q]][1]-(q=='head'?.1:0));for(const p of P)p[1]+=o.gnd-m}
  if(out){let k=row*n*12;for(let i=0;i<n;i++){const r=Rm[i],t=sub(P[i],ap(r,J[i].h));out[k++]=r[0];out[k++]=r[1];out[k++]=r[2];out[k++]=t[0];out[k++]=r[3];out[k++]=r[4];out[k++]=r[5];out[k++]=t[1];out[k++]=r[6];out[k++]=r[7];out[k++]=r[8];out[k++]=t[2]}}return{R:Rm,P}}
+/** Silas never takes a step: both legs hang, toes down, and trail behind the way he is gliding */
+function hang(S,r,sg,d){const Q=ry(d),q=ry(-d),w=performance.now()*.0013,g=(b,a)=>S[b]=m3(Q,m3(rx(a),q));for(const[s,o,e]of[['l',0,-.05],['r',2.1,.07]]){const t=.5*r*sg+e+.05*sin(w+o);g('thigh_'+s,t);g('calf_'+s,t+.12+(sg>0?.30:.08)*r+.05*sin(w*1.3+o));g('foot_'+s,t+.75+.25*r)}}
 function legs(S,ph,Am,K,d=0){const Q=ry(d),q=ry(-d),L=(s,p)=>{const t=Am*sin(p),k=.1+K*Math.max(0,cos(p));S['thigh_'+s]=m3(Q,m3(rx(-t),q));S['calf_'+s]=m3(Q,m3(rx(-t+k),q));S['foot_'+s]=m3(Q,m3(rx(-t*.25+k*.45),q))};L('l',ph);L('r',ph+PI)}
 function zpose(c,clip,t,st){const S={},D=c.D,ph=t*2*PI,aim=(n,v)=>S[n]=arc(D[n],nrm(v)),arms=(el,er,w=.12,b=.1)=>{for(const[s,e,k]of[['l',el,1],['r',er,-1]]){aim('upperarm_'+s,[k*(w+.12),sin(e-b),cos(e-b)]);aim('lowerarm_'+s,[k*(w-.14),sin(e+b*1.5),cos(e+b*1.5)]);S['hand_'+s]=m3(rx(.35),S['lowerarm_'+s])}};
  let o={};const tor=(l,tw=0,hd=0,r=0)=>{S.pelvis=ry(tw);S.spine_01=m3(ry(-tw*.5),rx(l*.5));S.spine_02=m3(ry(-tw),m3(rz(r),rx(l*.8)));S.spine_03=m3(ry(-tw),m3(rz(r),rx(l)));S.neck_01=m3(rz(r+hd),rx(l*.4));S.head=m3(rz(r+hd*1.6),rx(l*.1))};
@@ -1595,12 +1597,12 @@ function ik(p,t,l1,l2,pole){let d=sub(t,p),L=Math.min(Math.hypot(...d),(l1+l2)*.
 const wrap=a=>Math.atan2(sin(a),cos(a));
 function drawHero(P,G,dt,dead){const HR=heroOf(P.hero),mk=modelOf(P.hero),c=CH[mk],{J,ix,D}=c,w=P.held,since=G.t-(P.heldT??-9),air=P.z>0,thr=w=='molotov'||w=='grenade'||w=='flask',mel=w=='bat'||w=='sledge'||w=='katana'||w=='fireaxe',we=P.w.find(q=>q.k==w)||{},evo=we.evo,tk=Math.min(1,since/.26),chn=w=='chain'&&P.w.some(q=>q.k=='chain'&&q.run>0);const mvY=Math.atan2(P.mx||0,P.my||0),aiming=G.t-(P.at??-9)<.9,want=aiming?Math.atan2(cos(P.ang),sin(P.ang)):P.mv?mvY:hero.yaw;
  hero.yaw+=wrap(want-hero.yaw)*Math.min(1,dt*13);hero.run+=((P.mv?1:0)-hero.run)*Math.min(1,dt*10);if(P.mv)hero.ph+=dt*(1+(P.spd||0))*1.65*2*PI*.92;hero.fall=dead?Math.min(1,hero.fall+dt*1.5):0;
- let d=P.mv?wrap(mvY-hero.yaw):0,sg=1;if(cos(d)<-.05){d=wrap(d-PI);sg=-1}const r=hero.run,ph=hero.ph*sg,S={},br=sin(performance.now()*.002)*.02;air?legs(S,1.0,.75,1.25,d):legs(S,ph,.12+.78*r,.05+1.2*r,d);
- let sw=0;const s=G.swing.find(q=>(q.o||0)==(P.id||0));if(mel)sw=s?1.3-(1-s.t/.2)*2.6:.25;else if(chn)sw=sin(G.t*11)*.32;else if(thr)sw=-.5*(1-tk);const tw=.1*sin(ph)*r;S.pelvis=m3(ry(d*.35+tw),rx(.04));const lean=.02+.13*r*sg+br;
+ let d=P.mv?wrap(mvY-hero.yaw):0,sg=1;if(cos(d)<-.05){d=wrap(d-PI);sg=-1}const spec=P.hero=='SILAS',r=hero.run,ph=spec?0:hero.ph*sg,S={},br=sin(performance.now()*.002)*.02;spec?hang(S,r,sg,d):air?legs(S,1.0,.75,1.25,d):legs(S,ph,.12+.78*r,.05+1.2*r,d);
+ let sw=0;const s=G.swing.find(q=>(q.o||0)==(P.id||0));if(mel)sw=s?1.3-(1-s.t/.2)*2.6:.25;else if(chn)sw=sin(G.t*11)*.32;else if(thr)sw=-.5*(1-tk);const tw=.1*sin(ph)*r;S.pelvis=m3(ry(d*.35+tw),rx(spec?.03+.24*r*sg:.04));const lean=(spec?.03+.19*r*sg:.02+.13*r*sg)+br;
  // spitting: the head goes back just before, then snaps forward
  const sw_=P.w.find(q=>q.k=='spit'),sp=G.t-(P.spT??-9),spF=sw_&&sp>=0&&sp<.34?Math.min(1,sp/.05)*(1-sp/.34):0,spB=sw_&&sp>.3&&sp<1.2&&sw_.cd<.14?1-sw_.cd/.14:0,nod=.42*spF-.2*spB;
  const hd=HOLD[w]||HOLD.bat,bl=hd.turn||0;S.spine_01=m3(ry(sw*.4+bl*.45),rx(lean-.02));S.spine_02=m3(ry(sw*.7+bl*.75),rx(lean-.04));S.spine_03=m3(ry(sw+bl),rx(lean-.06));S.neck_01=rx(-.03+nod*.5);S.head=rx(-.03+nod);if(w=='spit')S.spine_03=m3(S.spine_03,rx(nod*.35));
- const spec=P.hero=='SILAS',o={dy:P.z*U+(air?.12:spec?(.07+.03*sin(performance.now()*.0021))*(1-hero.fall):r*.05*Math.abs(cos(ph)))};let q=solve(J,ix,S,null,0,o);const kick=P.mz>0?-.06:0,by=q.P[ix.spine_03][1];
+ const o={dy:P.z*U+(spec?(.24+.045*sin(performance.now()*.0019))*(1-hero.fall):air?.12:r*.05*Math.abs(cos(ph)))};let q=solve(J,ix,S,null,0,o);const kick=P.mz>0?-.06:0,by=q.P[ix.spine_03][1];
  const tw2=v=>ap(ry(sw),v),lp=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),jit=chn?(Math.random()-.5)*.02:0,ln=(a,b)=>Math.hypot(...sub(J[ix[a]].h,J[ix[b]].h)),big=ln('upperarm_r','lowerarm_r')+ln('lowerarm_r','hand_r'),k=big/.458;
  // where the weapon is, then the hands go to it
  const sc=(1-Math.max(0,P.swap||0)/.12*.6)*(evo?1.12:1)*(hd.k||1),dn=hero.fall**2,Q=thr?rx(P.show?0:tk<1?-.6:0):m3(ry(sw*(1-dn)),rx((mel?(s?1.15:.35):w=='chain'?(chn?.02:hd.rot):0)*(1-dn)-(mel?.1:1.3)*dn)),gs=g=>({...g,p:g.p.map(v=>v*sc),r:g.r*sc}),at=v=>add([0,by,0],tw2([v[0]*k,v[1]*k,v[2]*k]));
@@ -1625,7 +1627,7 @@ const gk='g_'+(HEROES[P.hero]?P.hero:'CAL');for(const n in HR.gear)on(M[gk+n],q.
  if(spec){// Silas: two cold lights for eyes, and mist where his feet should be
   const hp=q.P[ix.head],hR=q.R[ix.head],L=c.lips,now=performance.now()*.001,f=.9+.1*sin(now*2.3);
   for(const s of[-1,1]){const v=ap(Y,add(hp,ap(hR,[s*.0355,L[1]+.0915,L[2]+.004]))),p=[x+v[0],v[1],z+v[2]];spark(p,.034,[.05*f,.20*f,.26*f,0]);spark(p,.011,[.3*f,.7*f,.8*f,0])}
-  if(!dead){const y0=P.z*U;for(let i=0;i<9;i++){const k=(now*.32+i/9)%1,a=i*2.4+now*.5,d=.10+.26*k,w=sin(k*PI);spark([x+cos(a)*d-(P.mx||0)*r*.45*k,y0+.10+.55*k*(i%3?.6:1),z+sin(a)*d-(P.my||0)*r*.45*k],.17+.16*k,[.045*w,.115*w,.14*w,.05*w])}
+  if(!dead){const y0=P.z*U+.06;for(let i=0;i<9;i++){const k=(now*.32+i/9)%1,a=i*2.4+now*.5,d=.10+.26*k,w=sin(k*PI);spark([x+cos(a)*d-(P.mx||0)*r*.45*k,y0+.10+.55*k*(i%3?.6:1),z+sin(a)*d-(P.my||0)*r*.45*k],.17+.16*k,[.045*w,.115*w,.14*w,.05*w])}
    disc(x,.035,z,.75,[.02,.075,.095,.06])}}
  if(sw_){// lips wet with bile, a strand hanging from the corner. while spitting the mouth is open and full of it
   const hp=q.P[ix.head],hR=q.R[ix.head],L=c.lips,g=L[2]/.09,at_=p=>add(hp,ap(hR,add(L,p,g))),orb=(p,sx,sy,sz,col,e)=>{const v=ap(Y,at_(p));put(M.orb,x+v[0],v[1],z+v[2],m3(Y,hR),sx*g,col,e,sy*g,sz*g)},bile=[.18,.5,.03],now=performance.now()*.001;
