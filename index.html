@@ -411,8 +411,9 @@ ground:{share:.75,big:.5,r:[200,460],bigR:[300,520],ahead:.35,aheadMin:240,campT
 // while someone chooses, the others play on. nothing hurts the one choosing, and zombies near them wander about, between the two roam distances and at speed roamV,
 // unless someone who is playing is within aggro px: then they go for that player. grace: seconds without harm after the choice
 coop:{max:4,hp:.35,pop:.7,xp:.7,cash:.3,revive:3,reviveR:75,back:.5,pick:30,afk:3,grace:1.2,roam:[170,290],roamV:46,aggro:900},
+// stray: steps sideways a zombie may take for every step towards the player, so cutting off, own path and crowd together never send it away
 // fan: each zombie comes in at its own angle, up to this many radians off the straight line while it is far away. room: px of space it wants, part: how hard it steers for it
-move:{fan:1,room:80,part:1.3,regenWait:3,swarm:.2,swarmMax:6,flank:.4,flankMin:110,flankLead:.55,flankMax:230,spit:215,spitLead:.7,ring:2,ringR:310,gap:1.5,
+move:{fan:1,room:80,part:1.3,stray:1.2,regenWait:3,swarm:.2,swarmMax:6,flank:.4,flankMin:110,flankLead:.55,flankMax:230,spit:215,spitLead:.7,ring:2,ringR:310,gap:1.5,
 // wind-up before a spitter lets go, and the point in it where the spit leaves the mouth (seconds left)
 spitWind:.8,spitAt:.3,
 slam:{range:430,r:78,wind:1.05,leap:.4,lead:.35,dmg:2.4,cd:[2.5,4.5],max:5,maxPerMin:.1,maxTop:9}},
@@ -1077,7 +1078,9 @@ function enemies(dt){beat++;slams=0;let nth=0;touch.length=0;for(const e of G.en
   if(!roam&&e.in&&e.fk&&P.mv&&!e.boss&&e.k!='crab'&&e.k!='spitter'&&d>C.move.flankMin){const l=Math.min(C.move.flankMax,d*C.move.flankLead),x=P.x+P.mx*l-e.x,y=P.y+P.my*l-e.y,q=hyp(x,y);if(q>20){dx=x/q;dy=y/q}}
   // everyone takes a path of their own and straightens out close to the player, so a crowd arrives as a ring and not as one heap
   if(!roam&&e.in&&!e.boss&&e.k!='crab'){const far=clamp((d-70)/180,0,1);if((beat+nth++)%3==0)elbow(e);if(far>0){const a=e.lane*C.move.fan*far,c=Math.cos(a),s=Math.sin(a),x=dx*c-dy*s;dy=dx*s+dy*c;dx=x}
-   const p=C.move.part*(.3+.7*far);dx+=e.ux*p;dy+=e.uy*p;const l=hyp(dx,dy);if(l>1){dx/=l;dy/=l}}
+   const p=C.move.part*(.3+.7*far);dx+=e.ux*p;dy+=e.uy*p;
+   // all of that may bend the way but never turn it round: always at least one step closer for every `stray` steps sideways
+   const ax=(P.x-e.x)/d,ay=(P.y-e.y)/d,t=ax*dy-ay*dx,f=Math.max(dx*ax+dy*ay,Math.abs(t)/C.move.stray,.25);dx=ax*f-ay*t;dy=ay*f+ax*t;const l=hyp(dx,dy);if(l>1){dx/=l;dy/=l}}
   if(e.stun>0){e.stun-=dt;v=0}else if(!roam){
   if(e.in&&e.k=='spitter'){e.cd-=dt;if(d<250)v=d<170?-e.spd*.5:0;if(e.cd<=0&&e.sp<=0&&d<330&&G.shot.length<90){e.cd=2.6;e.sp=C.move.spitWind;snd('hawk')}
    const q0=e.sp;if(e.sp>0){e.sp-=dt;v=0;e.atk=0}if(q0>C.move.spitAt&&e.sp<=C.move.spitAt){snd('spit');const V=C.move.spit,l=P.mv?C.move.spitLead*C.player.speed*(1+B.spd)*d/V:0,a=Math.atan2(P.y+P.my*l-e.y,P.x+P.mx*l-e.x);G.shot.push({x:e.x,y:e.y,vx:Math.cos(a)*V,vy:Math.sin(a)*V,t:2.2,dmg:e.dmg,by:'spit'})}}
