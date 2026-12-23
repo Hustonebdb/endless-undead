@@ -181,6 +181,22 @@ html{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
  .touch .lvl .card .up,.touch .lvl .card .up2{font-size:13px;line-height:1.3}.touch .lvl .card .sub{font-size:11.5px;line-height:1.3}.touch .lvl .card .tag{font-size:11px}}
 .load{min-height:100vh;min-height:100dvh;display:grid;place-content:center}
 .cw{max-width:640px;margin:0 auto 18px;text-align:left}.cw p{max-width:none;margin:0 0 10px;color:#f2b01e;font-size:20px}.cw ul{margin:0;padding-left:22px;color:var(--bone)}.cw li{margin:8px 0;line-height:1.4}.lk{background:none;border:0;padding:0;font:inherit;color:#8fd0ee;text-decoration:underline;cursor:pointer}
+.cup{width:26px;height:26px;flex:none;fill:#5b676b}
+.stats.five{max-width:1080px;gap:10px}.stats.five div{flex:1 1 180px;min-width:0;padding:14px 8px}.stats.five span{font-size:14px}.stats.five b{font-size:38px;overflow-wrap:anywhere}.msh{margin:18px 0 8px;font-size:20px;color:var(--haz)}
+.mst{max-width:620px;margin:0 auto 18px;display:grid;gap:6px;text-align:left}.mst details{background:#141b1d;border:2px solid var(--line)}.mst details[open]{border-color:var(--haz)}.mst summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:6px 16px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}.mst summary::-webkit-details-marker{display:none}.mst summary::after{content:"";width:9px;height:9px;margin:0 4px 5px 12px;border:solid var(--haz);border-width:0 3px 3px 0;transform:rotate(45deg)}.mst [open] summary::after{transform:rotate(225deg);margin-bottom:-5px}.mst summary:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+.mst dl{margin:0;padding:2px 16px 8px}.mst dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-top:1px solid var(--line)}.mst dt{color:var(--dim)}.mst dd{margin:0;font-weight:700;font-size:18px;text-align:right;overflow-wrap:anywhere}
+.touch .stats.five{gap:8px}.touch .stats.five div{flex:1 1 140px;min-width:0;padding:8px 10px}.touch .stats.five b{font-size:26px}
+.achs{width:min(1080px,calc(100vw - 56px));margin:0 auto}.achs>p{max-width:none;margin:6px 0}.achs .ag p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;max-width:none;margin:0}.ag{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;text-align:left;margin:6px 0 16px}.ag h3{margin:10px 0 6px;color:var(--haz);font-size:18px}.ag ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ag li{display:flex;align-items:center;gap:12px;padding:6px 12px;background:#141b1d;border:2px solid var(--line)}.ag li>div{flex:1;min-width:0}.ag b{display:block;font-size:15px;line-height:1.25;color:var(--bone)}.ag i{display:block;height:6px;margin:5px 0 2px;background:#0a0e0f}.ag u{display:block;height:100%;background:#8fdcff}.ag small{font-size:13px;color:#a9b3b0;white-space:nowrap}.ag li>span{font-weight:700;font-size:18px;color:#8fdcff;white-space:nowrap;min-width:76px;text-align:right}
+.ag li.on{border-color:var(--bile)}.ag .on .cup,#toast .cup{fill:#f2b01e}.ag .on u{background:var(--bile)}.ag .on small{color:var(--bile)}
+#toast{position:fixed;left:16px;top:172px;z-index:4;display:flex;align-items:center;gap:12px;max-width:min(360px,60vw);padding:9px 16px 9px 12px;background:#0f1517f2;border:2px solid #f2b01e;color:var(--bone);pointer-events:none;opacity:0;transform:translateX(-24px);transition:opacity .3s,transform .3s}#toast.on{opacity:1;transform:none}#toast .cup{width:34px;height:34px}#toast small{display:block;font-size:12px;color:#f2b01e}#toast b{display:block;font-size:15px;line-height:1.25}#toast span{font-size:14px;color:#8fdcff}
+.touch #toast{top:128px;padding:6px 12px 6px 8px;max-width:44vw}.touch #toast .cup{width:26px;height:26px}.touch #toast b{font-size:13px}.touch #toast span{font-size:12px}
+.ag li.rdy{border-color:#f2b01e}.ag .rdy .cup{fill:#f2b01e}.ag .rdy u{background:#f2b01e}.ag .rdy small{color:#f2b01e}.ag .clm{margin:-2px -4px -2px 0;padding:7px 12px;font-size:16px;min-width:0;white-space:nowrap}.touch .ag .clm{padding:10px 12px}
+.bdg{display:inline-block;min-width:26px;margin-left:10px;padding:3px 7px;border-radius:14px;background:#f2b01e;color:#14100a;font:700 16px/20px "Segoe UI",sans-serif;vertical-align:middle;text-align:center}
+@media(max-width:760px){.ag{grid-template-columns:1fr}.achs{width:calc(100vw - 32px)}}
+/* PC screens that are too low for one column of seven buttons */
+@media(max-height:900px) and (min-width:700px){html:not(.touch) .mainmenu.main{display:grid;grid-template-columns:1fr 1fr;width:min(620px,90vw);margin:0 auto}html:not(.touch) .main .btn{width:100%}html:not(.touch) .main :is(#st,#se,p){grid-column:1/-1}html:not(.touch) .main p{margin:4px auto 0}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -189,7 +205,7 @@ html{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
  <div id="xp"><i></i></div><div id="lvl" class="num"></div><div id="time" class="num"></div><div id="kills" class="num"></div>
  <div id="hpw"><i></i><u></u><b></b></div><div id="cash" class="num"></div>
  <div id="boss"><span id="bname" class="num"></span><div><i></i></div></div>
- <div id="pow"></div><div id="stat" hidden></div><div id="team"></div><div id="wait" class="num" role="status"></div><div id="msg" class="num"></div><div id="slots"></div>
+ <div id="pow"></div><div id="stat" hidden></div><div id="team"></div><div id="wait" class="num" role="status"></div><div id="toast" role="status"></div><div id="msg" class="num"></div><div id="slots"></div>
  <button class="tb" id="bpause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button class="tb" id="baim">Aim</button><button class="tb" id="bjump">Jump</button>
 </div>
 <div id="safe"></div>
@@ -323,7 +339,7 @@ match:{length:1800,miniEvery:30,miniMax:3,crateFirst:3,crateEvery:45,majorEvery:
    ms: milestones [levels bought on this weapon or item in total (0 = all of them), what it does, extra stats].
    A weapon path only changes that weapon. An item path only works while the item is carried in the match.
    Zombie health ignores all of it, otherwise it would cancel the bonuses. */
-shop:{last:5000,/* price of the final level of every weapon track: prices climb exponentially from the first price to this one */drop:{chance:.01,caps:10},belt:{name:'Utility Belt',what:'Weapon slots',base:'weaponSlots',cost:10000,max:2},pouch:{name:'Gear Pouch',what:'Item slots',base:'passiveSlots',cost:10000,max:1},
+shop:{first:150,/* no first level is cheaper than this, for weapons and items */last:5000,/* price of the final level of every weapon track: prices climb exponentially from the first price to this one */drop:{chance:.01,caps:10},belt:{name:'Utility Belt',what:'Weapon slots',base:'weaponSlots',cost:10000,max:2},pouch:{name:'Gear Pouch',what:'Item slots',base:'passiveSlots',cost:10000,max:1},
 weapons:{
 bat:{t:[['area','Swing radius',.04,6,25,1.4],['kb','Knockback',.12,5,15,1.4]],ms:[[5,'Swings stun for 0.25 seconds',{stunA:.25}],[0,'Swings cover a 25% wider arc',{arc:.25}]]},
 katana:{t:[['bleed','Bleed damage',.15,6,20,1.38],['aspd','Attack speed',.04,6,25,1.38]],ms:[[5,'+10% critical chance',{critc:.1}],[0,'+25% damage to bosses',{boss:.25}]]},
@@ -534,11 +550,13 @@ const shopOf=k=>CFG.shop.weapons[k]||CFG.shop.items[k],trackKey=(k,t)=>k+'.'+t[0
 /** price of the next level of a track, or undefined when it is full. Prices are rounded to 5 */
 const oldCost=(t,l)=>l>=t[3]?undefined:Math.round(t[4]*t[5]**l/5)*5;
 for(const k in CFG.shop.weapons)for(const t of CFG.shop.weapons[k].t)t.gun=1;
-const trackCost=(t,l,last=CFG.shop.last)=>l>=t[3]?undefined:t.gun?Math.round(t[4]*(last/t[4])**(l/(t[3]-1))/5)*5:oldCost(t,l);
+/** the prices before the first level cost 150. only for refunds of levels bought back then */
+const formerCost=(t,l,last=CFG.shop.last)=>l>=t[3]?undefined:t.gun?Math.round(t[4]*(last/t[4])**(l/(t[3]-1))/5)*5:oldCost(t,l);
+const trackCost=(t,l)=>{const f=Math.max(CFG.shop.first,t[4]),n=t[3];return l>=n?undefined:Math.round((t.gun?f*(CFG.shop.last/f)**(l/(n-1)):f*t[5]**l)/5)*5};
 /** all Bottle Caps spent on a set of upgrades: what a reset pays back. paid = caps really paid per track, so a price change never changes a refund */
 const capsSpent=(up,paid={})=>{let n=0;for(const k of['belt','pouch'])n+=(up[k]||0)*CFG.shop[k].cost;for(const k of SHOP_KEYS())for(const t of shopOf(k).t){const q=trackKey(k,t),m=up[q]||0;if(m&&paid[q]!==undefined)n+=paid[q];else for(let l=0;l<m;l++)n+=trackCost(t,l)||0}return n};
 /** caps paid per track of a save. Saves without the record: levels in `old`, or all of them if there is no `old`, were bought at the first prices, the rest while the last level cost 1,000 */
-function paidFor(save,up){const o={},had=save.old&&cleanMeta(save.old);for(const k of SHOP_KEYS())for(const t of shopOf(k).t){const q=trackKey(k,t),m=up[q]||0;if(!m)continue;const p=save.paid&&Number(save.paid[q]);if(save.paid&&Number.isFinite(p)&&p>=0){o[q]=Math.floor(p);continue}let n=0;for(let l=0;l<m;l++)n+=!save.paid&&(!had||l<(had[q]||0))?oldCost(t,l):trackCost(t,l,save.paid?undefined:1000);o[q]=n}return o}
+function paidFor(save,up){const o={},had=save.old&&cleanMeta(save.old);for(const k of SHOP_KEYS())for(const t of shopOf(k).t){const q=trackKey(k,t),m=up[q]||0;if(!m)continue;const p=save.paid&&Number(save.paid[q]);if(save.paid&&Number.isFinite(p)&&p>=0){o[q]=Math.floor(p);continue}let n=0;for(let l=0;l<m;l++)n+=!save.paid&&(!had||l<(had[q]||0))?oldCost(t,l):formerCost(t,l,save.paid?undefined:1000);o[q]=n}return o}
 const pathLevels=(up,k)=>shopOf(k).t.reduce((a,t)=>a+(up[trackKey(k,t)]||0),0),pathMax=k=>shopOf(k).t.reduce((a,t)=>a+t[3],0);
 const msReached=(up,k,m)=>pathLevels(up,k)>=(m[0]||pathMax(k));
 /** all permanent bonuses of one weapon or item: {stat: amount}, milestones included */
@@ -568,14 +586,26 @@ const DROPPED={bat:[['dmg','Damage',.07,8,20,1.35]],
  rocket:[['dmg','Explosion damage',.06,8,26,1.35]],
  flame:[['arc','Flame width',.06,5,22,1.4]]};
 for(const k in DROPPED)for(const t of DROPPED[k])t.gun=1;
-function retiredCaps(up,save){let c=0;for(const k in RETIRED)for(const t of RETIRED[k]){const n=Math.min(t[3],Math.floor(Number(up&&up[trackKey(k,t)]))||0);for(let l=0;l<n;l++)c+=trackCost(t,l)}return c+droppedCaps(up,save)}
+function retiredCaps(up,save){let c=0;for(const k in RETIRED)for(const t of RETIRED[k]){const n=Math.min(t[3],Math.floor(Number(up&&up[trackKey(k,t)]))||0);for(let l=0;l<n;l++)c+=formerCost(t,l)}return c+droppedCaps(up,save)}
 /** what was really paid if the save knows it, else the price at the time, as in paidFor */
-function droppedCaps(up,save){let c=0;const s=save||{};for(const k in DROPPED)for(const t of DROPPED[k]){const q=trackKey(k,t),n=Math.min(t[3],Math.floor(Number(up&&up[q]))||0);if(n<1)continue;const p=s.paid&&Number(s.paid[q]);if(s.paid&&Number.isFinite(p)&&p>=0){c+=Math.floor(p);continue}const had=s.old?Math.floor(Number(s.old[q]))||0:99;for(let l=0;l<n;l++)c+=!s.paid&&l<had?oldCost(t,l):trackCost(t,l,s.paid?undefined:1000)}return c}
+function droppedCaps(up,save){let c=0;const s=save||{};for(const k in DROPPED)for(const t of DROPPED[k]){const q=trackKey(k,t),n=Math.min(t[3],Math.floor(Number(up&&up[q]))||0);if(n<1)continue;const p=s.paid&&Number(s.paid[q]);if(s.paid&&Number.isFinite(p)&&p>=0){c+=Math.floor(p);continue}const had=s.old?Math.floor(Number(s.old[q]))||0:99;for(let l=0;l<n;l++)c+=!s.paid&&l<had?oldCost(t,l):formerCost(t,l,s.paid?undefined:1000)}return c}
 /** value of a Dog Tag save (v3) in Bottle Caps: the balance 1:1, plus everything spent on the old upgrades, which no longer exist */
 function capsFromTags(s){const n=v=>Number.isFinite(+v)&&+v>0?Math.floor(+v):0,up=s&&s.up||{};let c=n(s&&s.tags);for(const k in up){const p=k=='belt'||k=='extmag'?[150]:CFG.weapons[k]?[10,15,20,30,40]:CFG.passives[k]||RETIRED[k]?[15,25,35,50,75]:[];for(let i=0;i<Math.min(n(up[k]),p.length);i++)c+=p[i]}return c}
 const hpLn=m=>Math.log(1+CFG.hpCurve[0]*m+CFG.hpCurve[1]*m*m);
 const SUF=['','K','M','B','T'];
 function fmt(n){if(!isFinite(n))return'MAX';if(n<1000)return String(Math.round(n));const e=Math.floor(Math.log10(n)/3+1e-9),v=n/10**(e*3),s=e<5?SUF[e]:String.fromCharCode(97+Math.floor((e-5)/26)%26,97+(e-5)%26);return(v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2))+s}
+/* achievements: each one can be claimed once for its Bottle Caps, in the Achievements menu. g group, t what counts, v how much of it, c the reward.
+   tk all-time kills, t longest run in seconds (Hard Mode counts too), h longest Hard Mode run, i an item at its highest level (0 or 1), f most kills within ACH_WINDOW seconds */
+const ACH_WINDOW=10,ACH_GROUPS={k:'Kills',t:'Survival',h:'Hard Mode',x:'Feats'};
+const ACHIEVE=[...[[50000,100],[250000,250],[500000,500],[1000000,1000]].map(([v,c])=>({k:'k'+v,g:'k',t:'tk',v,c,n:v.toLocaleString('en-US')+' kills'})),
+ ...[[10,100],[15,500],[20,750],[30,1000]].map(([m,c])=>({k:'t'+m,g:'t',t:'t',v:m*60,c,n:`Survive ${m} minutes`})),
+ ...[[10,250],[15,1000],[20,5000],[30,10000]].map(([m,c])=>({k:'h'+m,g:'h',t:'h',v:m*60,c,n:`Survive ${m} minutes in Hard Mode`})),
+ {k:'item',g:'x',t:'i',v:1,c:2500,n:'Raise one item to its highest level in a match'},{k:'fast',g:'x',t:'f',v:100,c:2500,n:'Kill 100 zombies within 10 seconds'}];
+/** the achievements that are reached with the records r and not in the given list yet */
+const achNew=(paid,r)=>ACHIEVE.filter(q=>!paid.includes(q.k)&&(r[q.t]||0)>=q.v);
+/** kills within the last ACH_WINDOW seconds. w = {l:[[time,kills]],n,k} is kept for one match */
+const achRate=(w,t,kills)=>{const d=kills-w.k;w.k=kills;if(d>0){w.l.push([t,d]);w.n+=d}while(w.l.length&&w.l[0][0]<t-ACH_WINDOW)w.n-=w.l.shift()[1];return w.n};
+const achItem=ps=>Object.keys(ps).some(k=>ps[k].l>=CFG.passives[k].max)?1:0;
 </script>
 <script id="s-heroes">
 'use strict';
@@ -3189,7 +3219,7 @@ const adapt=(()=>{const L=[1,.8,.65,.5];let i=0,n=0,sum=0,was=0,done=false;retur
    `mig` is how much of them has been converted, so nothing is paid twice */
 const SAVE='rotfall_v4',num=v=>Number.isFinite(+v)&&+v>0?+v:0,readSave=k=>{try{return JSON.parse(localStorage[k]||'null')||{}}catch(e){return{}}};
 let best=readSave(SAVE),moved=0;const retired=retiredCaps(best.up,best);
-best={t:num(best.t),k:num(best.k),e:!!best.e,wins:Math.floor(num(best.wins)),caps:Math.floor(num(best.caps)),up:cleanMeta(best.up),paid:paidFor(best,cleanMeta(best.up)),tk:Math.floor(num(best.tk)),mig:Math.floor(num(best.mig)),hero:Object.hasOwn(HEROES,best.hero||'')?best.hero:'CAL',done:cleanDone(best.done)};
+best={t:num(best.t),k:num(best.k),e:!!best.e,wins:Math.floor(num(best.wins)),caps:Math.floor(num(best.caps)),up:cleanMeta(best.up),paid:paidFor(best,cleanMeta(best.up)),tk:Math.floor(num(best.tk)),mig:Math.floor(num(best.mig)),hero:Object.hasOwn(HEROES,best.hero||'')?best.hero:'CAL',done:cleanDone(best.done),ach:ACHIEVE.map(q=>q.k).filter(k=>Array.isArray(best.ach)&&best.ach.includes(k)),rec:{t:num(best.rec?.t),h:num(best.rec?.h),i:best.rec?.i?1:0,f:Math.floor(num(best.rec?.f))},got:ACHIEVE.map(q=>q.k).filter(k=>[best.ach,best.got].some(l=>Array.isArray(l)&&l.includes(k))),tp:Math.floor(num(best.tp)),tc:Math.floor(num(best.tc)),m:best.m};
 const store=()=>{try{localStorage[SAVE]=JSON.stringify(best)}catch(e){}};
 for(const key of['rotfall_v3','rotfall_v2']){const o=readSave(key);best.t=Math.max(best.t,num(o.t));best.k=Math.max(best.k,num(o.k));best.wins=Math.max(best.wins,Math.floor(num(o.wins)));best.e=best.e||!!o.e;const c=capsFromTags(o);if(c>best.mig){moved=c-best.mig;best.caps+=moved;best.mig=c;store()}}
 if(retired){best.caps+=retired;store()}
@@ -3325,11 +3355,25 @@ function pause(){S='pause';save();if(NET.playing)NET.press({mx:0,my:0});const f=
 /** what the death and stage screens show: damage, kills, and everything equipped with its final level */
 function summary(){const dmg=Object.values(G.dmg).reduce((a,b)=>a+b,0),tile=(k,n,l,c)=>`<li class="${c}">${svg(k)}<span>${n}</span><b>Level ${l}</b></li>`,ps=Object.entries(P.ps);
  return`<div class="sum"><div class="big"><div class="time"><b class="num">${tm(G.t)}</b><span>${G.ps&&G.ps.length>1?'Survived together':'Time survived'}</span></div><div><b class="num">${fmt(dmg)}</b><span>Total damage</span></div><div><b class="num">${fmt(G.kills)}</b><span>Zombies killed</span></div></div><h3>Weapons</h3><ul>${P.w.map(w=>tile(w.k,wName(w),w.l,w.evo?'w evo':'w')).join('')}</ul>${ps.length?`<h3>Items</h3><ul>${ps.map(([k,h])=>tile(k,CFG.passives[k].name,h.l,'i')).join('')}</ul>`:''}</div>`}
-function save(){best.tk+=G.kills-(G.counted||0);G.counted=G.kills;if(!G.co){best.t=Math.max(best.t,G.t);best.k=Math.max(best.k,G.kills);best.e=best.e||G.won}store();logRun()}
+/* achievements: got = reached, ach = claimed and paid. records also count co-op matches */
+const recNow=()=>({...best.rec,tk:best.tk+(G?G.kills-(G.counted||0):0)});
+function reachAch(){const l=achNew(best.got,recNow());for(const q of l)best.got.push(q.k);if(l.length)store();return l}
+const claimable=()=>ACHIEVE.filter(q=>best.got.includes(q.k)&&!best.ach.includes(q.k));
+function claim(k){const q=claimable().find(q=>q.k==k);if(!q)return false;best.ach.push(k);best.caps+=q.c;store();return true}
+function feats(){const r=best.rec,w=G.rate??={l:[],n:0,k:0};r.t=Math.max(r.t,G.t);if(G.hard)r.h=Math.max(r.h,G.t);r.f=Math.max(r.f,achRate(w,G.t,G.kills));if(!r.i)r.i=achItem(P.ps);const l=reachAch();if(l.length){save();(G.ach??=[]).push(...l);AUDIO.snd('evo');l.forEach(toast)}}
+const toastQ=[];let toastOn=false;
+function toast(q){if(q)toastQ.push(q);if(toastOn||!toastQ.length)return;toastOn=true;const a=toastQ.shift(),n=$('#toast');n.innerHTML=`${CUP}<div><small>Achievement reached</small><b>${a.n}</b><span>Claim ${capN(a.c)} Bottle Caps in the main menu</span></div>`;n.classList.add('on');setTimeout(()=>{n.classList.remove('on');setTimeout(()=>{toastOn=false;toast()},350)},4200)}
+/* statistics per map: k all-time kills, g top kills in a game, t highest time, p power-ups, c cash. tp and tc are the all-time totals.
+   as with the totals, co-op counts for k, p and c but not for the two records. G.seen = how much of this run is already counted */
+const oneMap=o=>({k:Math.floor(num(o?.k)),g:Math.floor(num(o?.g)),t:num(o?.t),p:Math.floor(num(o?.p)),c:Math.floor(num(o?.c))}),mapStats=o=>Object.fromEntries(Object.keys(MAPS).map(k=>[k,oneMap(o&&Object.hasOwn(o,k)?o[k]:0)]));
+function countRun(){const m=best.m[G.mk??=mapK()],s=G.seen??={k:0,p:0,c:0},n={k:G.kills,p:G.powers||0,c:Math.floor(G.earned)};for(const q in n){m[q]+=n[q]-s[q]}best.tp+=n.p-s.p;best.tc+=n.c-s.c;G.seen=n;if(!G.co){m.g=Math.max(m.g,G.kills);m.t=Math.max(m.t,G.t)}}
+function save(){best.tk+=G.kills-(G.counted||0);G.counted=G.kills;countRun();if(!G.co){best.t=Math.max(best.t,G.t);best.k=Math.max(best.k,G.kills);best.e=best.e||G.won}store();logRun()}
 /* weekly leaderboard: every run since Monday 00:00, kept in this browser only */
 const BOARD='rotfall_board',week=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()};
 const board=()=>{let l;try{l=JSON.parse(localStorage[BOARD]||'[]')}catch(e){}const w=week();return(Array.isArray(l)?l:[]).filter(r=>r&&num(r.id)>=w&&num(r.t)&&Object.hasOwn(MAPS,r.m)).map(r=>({id:num(r.id),t:num(r.t),k:Math.floor(num(r.k)),m:r.m,h:r.h?1:0,s:Object.hasOwn(HEROES,r.s)?r.s:'CAL'}))};
 function logRun(){if(G.co||G.t<5||!G.rid)return;const l=board().filter(r=>r.id!=G.rid);l.push({id:G.rid,t:+G.t.toFixed(1),k:G.kills,m:mapK(),h:G.hard?1:0,s:P.hero});const top=f=>[...l].sort((a,b)=>b[f]-a[f]).slice(0,30),keep=new Set([...top('t'),...top('k')]);try{localStorage[BOARD]=JSON.stringify([...keep])}catch(e){}}
+// first start with statistics per map: older versions kept no map totals, so they begin with this week's runs
+if(best.m)best.m=mapStats(best.m);else{best.m=mapStats();for(const r of board()){const m=best.m[r.m];m.k+=r.k;m.g=Math.max(m.g,r.k);m.t=Math.max(m.t,r.t)}store()}
 // first start with locks: keep what earlier runs have earned
 if(!best.done){let l;try{l=JSON.parse(localStorage[BOARD]||'[]')}catch(e){}best.done=doneBefore(best.wins?UNLOCK.time:best.t,l);store()}
 if(!heroOpen(best.done,best.hero))best.hero='CAL';
@@ -3345,18 +3389,24 @@ function leaders(){screen='board';const T=lbTab=='t',l=board().sort((a,b)=>b[lbT
 // records are kept during a run too, so closing or refreshing the page loses nothing
 let saveT=0;addEventListener('pagehide',()=>{if(G&&G.kills>(G.counted||0))save()});
 function end(why){if(NET.playing)NET.over();S='over';hud();$('#hud').hidden=true;save();show(`<h2>${why||(G.won?'You outlived the outbreak':G.ps&&G.ps.length>1?'The horde got all of you':'The horde got you')}</h2>${newsLine()}${summary()}<button class="btn" id="mm">${NET.on?'Back to the co-op lobby':'Return to Lobby'}</button>`);$('#mm').onclick=()=>{stage();NET.on?lobby():home()}}
-const newsLine=()=>G.news?`<p class="news">${G.news}.</p>`:'';
+const newsLine=()=>(G.news?`<p class="news">${G.news}.</p>`:'')+(G.ach||[]).map(q=>`<p class="news">Achievement reached: ${q.n}. Claim ${capN(q.c)} Bottle Caps under Achievements in the main menu.</p>`).join('');
 function win(){if(!NET.playing)sim.collectCaps();best.wins++;save();AUDIO.snd('evo');show(`<h2>Stage cleared</h2>${newsLine()}${summary()}<button class="btn" id="en">Continue run</button><button class="btn alt" id="ag">Return to Lobby</button>`);$('#en').onclick=()=>{act('endless');close()};$('#ag').onclick=()=>{if(NET.playing)NET.leave();G.over=true;menu()}}
 /* ---------- main menu, weapon choice, upgrades shop ---------- */
 let screen='main';
 const capN=n=>n.toLocaleString('en-US'),capsLine=()=>`<p class="tags"><b>${capN(best.caps)}</b> Bottle Caps</p>`;
+const CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h4v3c0 3-2 5-4.700 5.300C16.300 15 14.800 16.200 13 16.600V19h4v2.500H7V19h4v-2.400C9.200 16.200 7.700 15 6.700 13.300 4 13 2 11 2 8V5h4zM4 7v1c0 1.500.8 2.600 2.100 3.100L6 7zm14 0-.1 4.100C19.200 10.600 20 9.500 20 8V7z"/></svg>';
+function achievements(focus){screen='ach';const y=focus?M.scrollTop:0,r=recNow(),n=best.got.length,row=q=>{const on=best.got.includes(q.k),paid=best.ach.includes(q.k),v=Math.min(q.v,r[q.t]||0),time=q.t=='t'||q.t=='h',now=paid?'Claimed':on?'Reached':q.t=='i'?'Not yet':time?`${tm(v)} of ${tm(q.v)}`:`${capN(Math.floor(v))} of ${capN(q.v)}`;return`<li class="${paid?'on':on?'rdy':''}">${CUP}<div><p><b>${q.n}</b><small>${now}</small></p><i><u style="width:${(on?100:v/q.v*100).toFixed(1)}%"></u></i></div>${on&&!paid?`<button class="btn clm" data-k="${q.k}" aria-label="Claim ${capN(q.c)} Bottle Caps: ${q.n}">Claim ${capN(q.c)}</button>`:`<span>${capN(q.c)}</span>`}</li>`};
+ show(`<div class="achs"><h2>Achievements</h2>${capsLine()}<p>${n} of ${ACHIEVE.length} reached. Claim the Bottle Caps for each one here, once. Co-op counts too.</p><div class="ag">${Object.keys(ACH_GROUPS).map(g=>`<section><h3>${ACH_GROUPS[g]}</h3><ul>${ACHIEVE.filter(q=>q.g==g).map(row).join('')}</ul></section>`).join('')}</div></div><div class="mainmenu"><button class="btn" id="bk">Back</button></div>`);M.querySelectorAll('.clm').forEach(b=>b.onclick=()=>{if(!claim(b.dataset.k))return;AUDIO.start();AUDIO.snd('caps');achievements(1)});$('#bk').onclick=home;M.scrollTop=y;(M.querySelector('.clm')||$('#bk')).focus({preventScroll:true})}
+// what earlier runs have earned already, before there were achievements
+{const r=best.rec;r.t=Math.max(r.t,best.t);for(const q of board())if(q.h)r.h=Math.max(r.h,q.t);reachAch()}
 function menu(){stage();set.warned?home():warning()}
 /** once, before anything else. the scene behind it stays calm until the player has chosen */
 function warning(){screen='warn';const was=calm;calm=true;show(`<h2>Before you play</h2><p>This game has flashing lights, such as lightning, explosions and fireworks. They can trigger seizures in people with photosensitive epilepsy. It also has blood, horror and sudden sounds, and is not meant for young children.</p><p>If you feel dizzy or unwell, or your sight changes, stop playing at once. You can change this later in Settings.</p><div class="mainmenu"><button class="btn" id="wc">Reduce flashing</button><button class="btn alt" id="wn">Normal effects</button></div>`);const go=v=>{calm=set.calm=v;set.warned=1;keepSet();home()};$('#wc').onclick=()=>go(true);$('#wn').onclick=()=>go(false);$(was?'#wc':'#wn').focus({preventScroll:true})}
 const allTime=()=>`<div class="stats"><div><b>${capN(best.tk)}</b><span>All-time kills</span></div><div><b>${best.t?tm(best.t):'None yet'}</b><span>Best time</span></div></div>`;
-function stats(){screen='stats';show(`<h2>Statistics</h2>${allTime()}<div class="mainmenu"><button class="btn" id="bk">Back</button></div>`);$('#bk').onclick=home;$('#bk').focus({preventScroll:true})}
-function home(){screen='main';show(`<h1>THE ENDLESS <em>UNDEAD</em></h1><p>Survive ${CFG.match.length/60} minutes and beat the final boss to win the stage.${UNLOCK.on?` Survive ${mins10} minutes to unlock the next map and its survivors.`:''} Zombies sometimes drop Bottle Caps: collect them to buy permanent upgrades.</p><div class="mainmenu"><button class="btn" id="st">Start</button>${PHONE?'':'<button class="btn alt" id="co">Co-op</button>'}<button class="btn alt" id="ug">Upgrades</button><button class="btn alt" id="lb">Leaderboard</button><button class="btn alt" id="sx">Statistics</button><button class="btn alt" id="se">Settings</button>${capsLine()}${moved?`<p>Your Dog Tags are now Bottle Caps: ${capN(moved)} added. That includes everything you had spent on the old upgrades, so you can choose again.</p>`:''}</div><p>${best.t?`Best run: ${tm(best.t)}, ${fmt(best.k)} kills. Stages won: ${best.wins}.<br>`:''}${TOUCH?'Move: slide your left thumb. Look around: slide your right thumb, two fingers zoom. Weapons fire on their own. To aim yourself, hold Aim and slide.':`Move: WASD or arrows. Jump: Space. Camera: move the mouse, or Q and E. Aim: hold right click or F. Stats list: Tab.${OPERA?' In Opera, aim with F: holding right click can trigger mouse gestures.':''} Zoom: wheel. Pause: Esc. Sound: M.`}</p>`);
- $('#st').onclick=()=>{AUDIO.start();full();maps()};if(!PHONE)$('#co').onclick=()=>{AUDIO.start();coopHome()};$('#ug').onclick=()=>{AUDIO.start();shop()};$('#sx').onclick=()=>{AUDIO.start();stats()};$('#lb').onclick=()=>{AUDIO.start();leaders()};$('#se').onclick=()=>settings(home);$('#st').focus({preventScroll:true})}
+const statRows=o=>[['All-time kills',capN(o.k)],['Top kills in a game',o.g?capN(o.g):'None yet'],['Highest timed round',o.t?tm(o.t):'None yet'],['All-time power-ups collected',capN(o.p)],['All-time cash collected','$'+(o.c<1e9?capN(o.c):fmt(o.c))]];
+function stats(){screen='stats';show(`<h2>Statistics</h2><div class="stats five">${statRows({k:best.tk,g:best.k,t:best.t,p:best.tp,c:best.tc}).map(([n,v])=>`<div><b>${v}</b><span>${n}</span></div>`).join('')}</div><h3 class="msh">By map</h3><div class="mst">${Object.keys(MAPS).map(k=>`<details name="mst"><summary><span>${MAPS[k].name}</span></summary><dl>${statRows(best.m[k]).map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl></details>`).join('')}</div><div class="mainmenu"><button class="btn" id="bk">Back</button></div>`);$('#bk').onclick=home;$('#bk').focus({preventScroll:true})}
+function home(){screen='main';show(`<h1>THE ENDLESS <em>UNDEAD</em></h1><p>Survive ${CFG.match.length/60} minutes and beat the final boss to win the stage.${UNLOCK.on?` Survive ${mins10} minutes to unlock the next map and its survivors.`:''} Zombies sometimes drop Bottle Caps: collect them to buy permanent upgrades.</p><div class="mainmenu main"><button class="btn" id="st">Start</button>${PHONE?'':'<button class="btn alt" id="co">Co-op</button>'}<button class="btn alt" id="ug">Upgrades</button><button class="btn alt" id="ac">Achievements${claimable().length?`<i class="bdg" title="Ready to claim">${claimable().length}</i>`:''}</button><button class="btn alt" id="sx">Statistics</button><button class="btn alt" id="se">Settings</button>${capsLine()}${moved?`<p>Your Dog Tags are now Bottle Caps: ${capN(moved)} added. That includes everything you had spent on the old upgrades, so you can choose again.</p>`:''}</div><p>${best.t?`Best run: ${tm(best.t)}, ${fmt(best.k)} kills. Stages won: ${best.wins}.<br>`:''}${TOUCH?'Move: slide your left thumb. Look around: slide your right thumb, two fingers zoom. Weapons fire on their own. To aim yourself, hold Aim and slide.':`Move: WASD or arrows. Jump: Space. Camera: move the mouse, or Q and E. Aim: hold right click or F. Stats list: Tab.${OPERA?' In Opera, aim with F: holding right click can trigger mouse gestures.':''} Zoom: wheel. Pause: Esc. Sound: M.`}</p>`);
+ $('#st').onclick=()=>{AUDIO.start();full();maps()};if(!PHONE)$('#co').onclick=()=>{AUDIO.start();coopHome()};$('#ug').onclick=()=>{AUDIO.start();shop()};$('#sx').onclick=()=>{AUDIO.start();stats()};$('#ac').onclick=()=>{AUDIO.start();achievements()};$('#se').onclick=()=>settings(home);$('#st').focus({preventScroll:true})}
 /* ---------- co-op: host, join and the lobby. the connection itself is in net.js ---------- */
 const TCOL=['#9fd13a','#4fc3f0','#f2b01e','#ef86d8'],heroName=k=>HEROES[k].name,mineNow=()=>({name:NET.clean(set.name||'Survivor'),hero:best.hero,meta:best.up,lock:lockedArms(best.done)});
 /** before the first co-op game on this device. nothing connects until the player has agreed */
@@ -3494,7 +3544,7 @@ let lt=0,ht=0;const perf={u:0,d:0,n:0};
 const turn=dt=>{if(S!='play')return;if(edge)cam.yaw+=edge*dt*2;if(keys.q)cam.yaw+=dt*2;if(keys.e)cam.yaw-=dt*2};
 function tick(dt){turn(dt);sim.update(dt,input());after(dt);if(G.over)end();else if(sim.choice)choice()}
 /** what goes with every step of the game but is not a rule: voices, finds on the maps, saving */
-function after(dt){voices(dt);survived();if(G.heli)AUDIO.snd('chop');if(MAP.gurneys&&!G.gurney19){const b=MAP.gurneys[18];if(Math.hypot(P.x*U-b[0],P.y*U-b[1])<3.4){G.gurney19=1;msg(GURNEY19[P.hero]||GURNEY19.any,4500)}}if(MAP.crew&&!G.hollow){const b=MAP.crew[12];if(Math.hypot(P.x*U-b[0],P.y*U-b[1])<4.2){G.hollow=1;msg(HOLLOW[P.hero]||HOLLOW.any,4500)}}if(MAP.open&&!G.stone){const b=MAP.open;if(Math.hypot(P.x*U-b[0],P.y*U-b[1]-1)<3.4){G.stone=1;msg(STONE[P.hero]||STONE.any,4500)}}if((saveT+=dt)>5){saveT=0;save()}}
+function after(dt){voices(dt);survived();feats();if(G.heli)AUDIO.snd('chop');if(MAP.gurneys&&!G.gurney19){const b=MAP.gurneys[18];if(Math.hypot(P.x*U-b[0],P.y*U-b[1])<3.4){G.gurney19=1;msg(GURNEY19[P.hero]||GURNEY19.any,4500)}}if(MAP.crew&&!G.hollow){const b=MAP.crew[12];if(Math.hypot(P.x*U-b[0],P.y*U-b[1])<4.2){G.hollow=1;msg(HOLLOW[P.hero]||HOLLOW.any,4500)}}if(MAP.open&&!G.stone){const b=MAP.open;if(Math.hypot(P.x*U-b[0],P.y*U-b[1]-1)<3.4){G.stone=1;msg(STONE[P.hero]||STONE.any,4500)}}if((saveT+=dt)>5){saveT=0;save()}}
 /** even pace: a fast screen asks for more pictures than the game can always deliver, and a mix of short and long waits looks like stutter.
     so every 1st, 2nd or 3rd refresh is used, at most about 120 a second (up to 165 where the screen itself is that fast), and one step fewer when over 12% come late.
     ref = the screen's own rhythm in ms. it only ever gets shorter: in a busy scene refreshes are missed and the screen seems slower than it is, and following that made the pace swing.
